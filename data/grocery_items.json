@@ -1,0 +1,12 @@
+[
+    {"name": "Apple", "aisle": "Produce", "avg_price": 1.29, "unit": "each", "calories": 95},
+    {"name": "Banana", "aisle": "Produce", "avg_price": 0.59, "unit": "each", "calories": 105},
+    {"name": "Lettuce", "aisle": "Produce", "avg_price": 2.49, "unit": "head", "calories": 15},
+    {"name": "Chicken Breast", "aisle": "Meat", "avg_price": 5.99, "unit": "lb", "calories": 165},
+    {"name": "Milk", "aisle": "Dairy", "avg_price": 3.99, "unit": "gallon", "calories": 149},
+    {"name": "Bread", "aisle": "Bakery", "avg_price": 3.49, "unit": "loaf", "calories": 79},
+    {"name": "Rice", "aisle": "Grains", "avg_price": 2.99, "unit": "lb", "calories": 206},
+    {"name": "Pasta", "aisle": "Grains", "avg_price": 1.49, "unit": "box", "calories": 200},
+    {"name": "Eggs", "aisle": "Dairy", "avg_price": 4.99, "unit": "dozen", "calories": 78},
+    {"name": "Tomato", "aisle": "Produce", "avg_price": 1.99, "unit": "lb", "calories": 22}
+]

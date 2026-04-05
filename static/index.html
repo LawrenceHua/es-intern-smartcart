@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartCart - Smart Grocery Shopping</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app">
+        <header>
+            <h1>SmartCart</h1>
+            <p>Smart Grocery Shopping</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab active" onclick="showTab('list')">My List</button>
+            <button class="tab" onclick="showTab('nutrition')">Nutrition</button>
+            <button class="tab" onclick="showTab('recipes')">Recipes</button>
+        </nav>
+
+        <main>
+            <section id="list-tab" class="tab-content active">
+                <div class="add-item">
+                    <input type="text" id="itemInput" placeholder="Add item...">
+                    <button onclick="addItem()">+</button>
+                </div>
+                <div id="shoppingList" class="shopping-list">
+                    <p class="empty-state">Your shopping list is empty. Add items above!</p>
+                </div>
+            </section>
+
+            <section id="nutrition-tab" class="tab-content">
+                <div class="nutrition-score">
+                    <div class="score-circle">
+                        <span id="scoreValue">--</span>
+                    </div>
+                    <p>Add items to see your nutrition score</p>
+                </div>
+            </section>
+
+            <section id="recipes-tab" class="tab-content">
+                <button onclick="getRecipes()" class="recipe-btn">Suggest Recipes</button>
+                <div id="recipeList"></div>
+            </section>
+        </main>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+</html>
