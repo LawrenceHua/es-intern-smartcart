@@ -1,6 +1,6 @@
-# SmartCart — Shopper Intelligence App
+# SmartCart — Shopper Web Platform
 
-A mobile-responsive web app for smarter grocery shopping: smart lists, nutrition scoring, recipe suggestions, and price tracking.
+Full shopper platform: inventory management, meal planning, receipt scanning, nutrition dashboard, and budget tracking. Mobile-first responsive web app.
 
 ## Team: [Your Team Name]
 | Name | Role | GitHub |
@@ -12,16 +12,35 @@ A mobile-responsive web app for smarter grocery shopping: smart lists, nutrition
 | | Data/Integration | |
 
 ## What This Does
-- Smart shopping lists (auto-categorize by aisle)
-- Nutrition scoring for your cart
-- AI recipe suggestions based on what you're buying
-- Price tracking and deal alerts
+- **Home inventory** — Track all your groceries with freshness countdown
+- **Smart shopping lists** — Auto-categorize by aisle, avoid duplicate purchases
+- **Meal planner** — Plan the week, auto-generate shopping list from recipes
+- **Nutrition dashboard** — Weekly macro breakdown, balance score 0-100
+- **Receipt scanner** — Upload receipt → OCR → auto-add items to inventory
+- **Budget manager** — Set weekly budget, track spending, see waste savings
+- **Waste tracker** — Log wasted items, monthly cost, reduction tips
+
+## Baseline Code (from production platform)
+- Shopper API routes (inventory, recipes, preferences, notifications, diet-check)
+- `produce_enrichment.json` — Full produce knowledge base with nutrition
+- `nutrition_database.py` — USDA nutrition data
+- Customer inventory model (items with freshness scores, days remaining)
+
+## Architecture
+```
+Mobile-First Web App
+  ↓
+FastAPI Backend
+  /inventory  /lists  /meals  /nutrition  /receipts  /budget
+  ↓
+SQLite DB ←→ Claude API (recipes) ←→ GroceryBot (Team 3) embedded chat
+```
 
 ## Tech Stack
 - **Frontend:** HTML/CSS/JavaScript (mobile-first responsive)
 - **Backend:** Python + FastAPI
 - **Database:** SQLite
-- **AI:** Claude API for recipe suggestions
+- **AI:** Claude API (recipe suggestions)
 - **AI Tools:** GitHub Copilot, Cursor
 
 ## Quick Start
@@ -33,27 +52,4 @@ source venv/bin/activate
 pip install -r requirements.txt
 python3 app.py
 # Open http://localhost:8000
-```
-
-## Project Structure
-```
-es-intern-smartcart/
-├── app.py                  # FastAPI server
-├── database/
-│   ├── db.py               # SQLite database setup
-│   └── models.py           # Data models
-├── routes/
-│   ├── lists.py            # Shopping list endpoints
-│   ├── nutrition.py        # Nutrition scoring
-│   └── recipes.py          # Recipe suggestions
-├── static/
-│   ├── index.html          # Main page
-│   ├── style.css           # Mobile-first styles
-│   └── script.js           # Frontend logic
-├── data/
-│   └── grocery_items.json  # Product database
-├── tests/
-│   └── test_api.py
-├── requirements.txt
-└── README.md
 ```
